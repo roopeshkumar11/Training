@@ -1,5 +1,7 @@
 import { Topic } from '../types';
 import { OfflineNotesTopic } from './OfflineFirst/OfflineNotesApp';
+import { NativeModulesTopic } from './NativeModules/NativeModulesApp';
+import { BackgroundTasksTopic } from './BackgroundTasks/BackgroundTasksApp';
 
 /**
  * 💡 WHENEVER ADDING A NEW TOPIC:
@@ -14,5 +16,21 @@ export const TOPICS: Topic[] = [
     description: 'SQLite DB, API Caching, Mutations Queue, Background Sync & Conflict Resolution.',
     tags: ['offline', 'sqlite', 'sync', 'queue', 'conflict', 'notes'],
     component: OfflineNotesTopic,
+  },
+  {
+    id: 'native-modules',
+    title: 'Native Modules & Integration',
+    category: 'Advanced',
+    description: 'Kotlin/Swift Native Modules, Native Event Emitters, Permissions & TurboModules.',
+    tags: ['native', 'kotlin', 'swift', 'battery', 'permissions', 'turbomodules'],
+    component: NativeModulesTopic,
+  },
+  {
+    id: 'background-tasks',
+    title: 'Background Tasks & File Management',
+    category: 'Advanced',
+    description: 'Background uploads, retry mechanism, progress tracking, app lifecycle & large file chunking.',
+    tags: ['background', 'upload', 'download', 'retry', 'progress', 'appstate', 'chunks'],
+    component: BackgroundTasksTopic,
   },
 ];
