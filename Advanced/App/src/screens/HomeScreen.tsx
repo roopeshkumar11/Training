@@ -17,7 +17,7 @@ export function HomeScreen() {
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       {/* Top Banner */}
       <View style={styles.banner}>
-        <Text style={styles.appTitle}>React Native Hub 🚀</Text>
+        <Text style={styles.appTitle}>React Native Hub </Text>
         <Text style={styles.appSubtitle}>
           Practice all topics inside one project ({TOPICS.length} topics)
         </Text>

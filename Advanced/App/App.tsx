@@ -1,6 +1,6 @@
 import React from 'react';
 import { StatusBar } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { LinkingOptions, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -8,11 +8,26 @@ import { TOPICS } from './src/topics';
 
 const Stack = createNativeStackNavigator();
 
+// Deep Linking & Universal Links configuration for React Navigation
+const linking: LinkingOptions<any> = {
+  prefixes: ['myapp://', 'https://myapp.example.com'],
+  config: {
+    screens: {
+      Home: 'home',
+      'deep-linking': 'product/:id',
+      'offline-first-notes': 'notes',
+      'native-modules': 'native',
+      'background-tasks': 'uploads',
+      'push-notifications': 'notifications',
+    },
+  },
+};
+
 function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="dark-content" />
-      <NavigationContainer>
+      <NavigationContainer linking={linking}>
         <Stack.Navigator>
           {/* Main Home Screen */}
           <Stack.Screen

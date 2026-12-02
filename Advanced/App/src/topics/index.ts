@@ -3,12 +3,10 @@ import { OfflineNotesTopic } from './OfflineFirst/OfflineNotesApp';
 import { NativeModulesTopic } from './NativeModules/NativeModulesApp';
 import { BackgroundTasksTopic } from './BackgroundTasks/BackgroundTasksApp';
 import { NotificationTopic } from './notification/Notification';
+import { DeepLinkingTopic } from './DeepLinking/DeepLinkingApp';
+import { SecurityStorageTopic } from './SecurityStorage/SecurityStorageApp';
 
-/**
- * 💡 WHENEVER ADDING A NEW TOPIC:
- * Simply add a new object here!
- * It will automatically appear as a card on the Main Screen.
- */
+
 export const TOPICS: Topic[] = [
   {
     id: 'offline-first-notes',
@@ -41,5 +39,21 @@ export const TOPICS: Topic[] = [
     description: 'FCM token, Android 13+ permission, Notifee foreground banners & background messages.',
     tags: ['firebase', 'fcm', 'notifee', 'push', 'notification', 'permission'],
     component: NotificationTopic,
+  },
+  {
+    id: 'deep-linking',
+    title: 'Deep Linking & Universal Links',
+    category: 'Advanced',
+    description: 'Android App Links, iOS Universal Links, dynamic routes, auth redirects & deferred links.',
+    tags: ['deeplink', 'universallink', 'applink', 'linking', 'navigation', 'auth'],
+    component: DeepLinkingTopic,
+  },
+  {
+    id: 'security-storage',
+    title: 'App Security & Storage',
+    category: 'Advanced',
+    description: 'Keychain & Android Keystore, secure token management, SSL pinning & root detection.',
+    tags: ['security', 'keychain', 'keystore', 'token', 'ssl', 'root'],
+    component: SecurityStorageTopic,
   },
 ];
