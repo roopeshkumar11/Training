@@ -2,6 +2,7 @@ import { Topic } from '../types';
 import { OfflineNotesTopic } from './OfflineFirst/OfflineNotesApp';
 import { NativeModulesTopic } from './NativeModules/NativeModulesApp';
 import { BackgroundTasksTopic } from './BackgroundTasks/BackgroundTasksApp';
+import { NotificationTopic } from './notification/Notification';
 
 /**
  * 💡 WHENEVER ADDING A NEW TOPIC:
@@ -32,5 +33,13 @@ export const TOPICS: Topic[] = [
     description: 'Background uploads, retry mechanism, progress tracking, app lifecycle & large file chunking.',
     tags: ['background', 'upload', 'download', 'retry', 'progress', 'appstate', 'chunks'],
     component: BackgroundTasksTopic,
+  },
+  {
+    id: 'push-notifications',
+    title: 'Firebase Push Notifications',
+    category: 'Advanced',
+    description: 'FCM token, Android 13+ permission, Notifee foreground banners & background messages.',
+    tags: ['firebase', 'fcm', 'notifee', 'push', 'notification', 'permission'],
+    component: NotificationTopic,
   },
 ];
