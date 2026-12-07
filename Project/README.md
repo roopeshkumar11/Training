@@ -36,12 +36,44 @@ Project/
 ├── android/
 ├── ios/
 └── src/
-    ├── assets/images/      # Local images and icons
-    ├── components/         # Shared UI components (BottomNavBar, CalendarDatePicker, TimeSlotPickerModal, Icons, EmptyStateHeaderScreen)
-    ├── context/            # InRoomCartContext for shared in-room dining cart state
-    ├── data/               # Static datasets for experiences and dining
-    ├── navigation/         # RootNavigator and typed route definitions
-    └── screens/            # Application screens
+    ├── assets/images/                        # Local images and icons
+    ├── components/
+    │   ├── BottomNavBar.tsx
+    │   ├── CalendarDatePicker.tsx
+    │   ├── EmptyStateHeaderScreen.tsx
+    │   ├── Icons.tsx
+    │   └── TimeSlotPickerModal.tsx
+    ├── context/
+    │   └── InRoomCartContext.tsx
+    ├── data/
+    │   ├── dining.ts
+    │   └── experiences.ts
+    ├── navigation/
+    │   ├── RootNavigator.tsx
+    │   └── types.ts
+    └── screens/
+        ├── BookingConfirmedScreen.tsx
+        ├── BookingSummaryScreen.tsx
+        ├── ChangeLanguageScreen.tsx
+        ├── ChatScreen.tsx
+        ├── DiningBookingSummaryScreen.tsx
+        ├── DiningDetailScreen.tsx
+        ├── DiningScreen.tsx
+        ├── EditProfileScreen.tsx
+        ├── ExperienceDetailScreen.tsx
+        ├── ExperiencesScreen.tsx
+        ├── FaqScreen.tsx
+        ├── HomeScreen.tsx
+        ├── InRoomDishDetailScreen.tsx
+        ├── NotificationsScreen.tsx
+        ├── OrderSummaryScreen.tsx
+        ├── ReservationConfirmedScreen.tsx
+        ├── SaijStoriesScreen.tsx
+        ├── SelectDateTimeScreen.tsx
+        ├── SelectReservationDetailsScreen.tsx
+        ├── SettingsScreen.tsx
+        ├── TermsPoliciesScreen.tsx
+        └── WellnessScreen.tsx
 ```
 
 ---
@@ -77,12 +109,4 @@ npx react-native run-android --active-arch-only
 
 # Run on iOS
 npm run ios
-```
-
-### Scripts
-
-```sh
-npm run lint        # Run ESLint
-npx tsc --noEmit    # TypeScript type check
-npm test            # Run Jest tests
 ```
