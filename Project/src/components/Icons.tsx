@@ -1006,6 +1006,222 @@ export function CheckmarkIcon({ color = '#FFFFFF', size = 12 }: IconProps) {
   );
 }
 
+/** Outlined map pin icon for experience and trail locations. */
+export function LocationPinIcon({ color = '#FFFFFF', size = 14 }: IconProps) {
+  const s = size / 14;
+  return (
+    <View style={[styles.iconBox, { width: size, height: size }]}>
+      <View
+        style={[
+          styles.iconBox,
+          {
+            width: 9 * s,
+            height: 9 * s,
+            borderTopLeftRadius: 4.5 * s,
+            borderTopRightRadius: 4.5 * s,
+            borderBottomRightRadius: 4.5 * s,
+            borderBottomLeftRadius: 0.8 * s,
+            borderWidth: 1.3 * s,
+            borderColor: color,
+            transform: [{ rotate: '-45deg' }, { translateY: -1 * s }],
+          },
+        ]}>
+        <View
+          style={{
+            width: 2.6 * s,
+            height: 2.6 * s,
+            borderRadius: 1.3 * s,
+            backgroundColor: color,
+          }}
+        />
+      </View>
+    </View>
+  );
+}
+
+/** Outlined clock icon for duration and time rows. */
+export function ClockIcon({ color = '#5D635C', size = 15 }: IconProps) {
+  const s = size / 15;
+  return (
+    <View style={[styles.iconBox, { width: size, height: size }]}>
+      <View
+        style={[
+          styles.iconBox,
+          {
+            width: 13 * s,
+            height: 13 * s,
+            borderRadius: 6.5 * s,
+            borderWidth: 1.3 * s,
+            borderColor: color,
+          },
+        ]}>
+        <View
+          style={{
+            width: 1.3 * s,
+            height: 4 * s,
+            backgroundColor: color,
+            borderRadius: 0.7 * s,
+            transform: [{ translateY: -1.2 * s }],
+          }}
+        />
+        <View
+          style={[
+            styles.absolute,
+            {
+              width: 3.5 * s,
+              height: 1.3 * s,
+              backgroundColor: color,
+              borderRadius: 0.7 * s,
+              right: 2.6 * s,
+              bottom: 4.8 * s,
+            },
+          ]}
+        />
+      </View>
+    </View>
+  );
+}
+
+/** Outlined dual-person icon for guest count rows. */
+export function GuestsIcon({ color = '#5D635C', size = 15 }: IconProps) {
+  const s = size / 15;
+  return (
+    <View style={[styles.iconBox, { width: size, height: size }]}>
+      <View
+        style={{
+          width: 4.5 * s,
+          height: 4.5 * s,
+          borderRadius: 2.25 * s,
+          borderWidth: 1.3 * s,
+          borderColor: color,
+          marginBottom: 1 * s,
+          marginRight: 2.5 * s,
+        }}
+      />
+      <View
+        style={[
+          styles.noBorderBottom,
+          {
+            width: 8 * s,
+            height: 4.5 * s,
+            borderTopLeftRadius: 4 * s,
+            borderTopRightRadius: 4 * s,
+            borderWidth: 1.3 * s,
+            borderColor: color,
+            marginRight: 2.5 * s,
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.absolute,
+          {
+            right: 1.4 * s,
+            top: 3 * s,
+            width: 3.5 * s,
+            height: 3.5 * s,
+            borderRadius: 1.75 * s,
+            borderWidth: 1.2 * s,
+            borderColor: color,
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.absolute,
+          styles.noBorderBottom,
+          styles.noBorderLeft,
+          {
+            right: 0.6 * s,
+            bottom: 2 * s,
+            width: 4.2 * s,
+            height: 3.5 * s,
+            borderTopRightRadius: 3 * s,
+            borderWidth: 1.2 * s,
+            borderColor: color,
+          },
+        ]}
+      />
+    </View>
+  );
+}
+
+/** Outlined PDF document icon for View Menu button. */
+export function PdfIcon({ color = '#1C1E1B', size = 18 }: IconProps) {
+  const s = size / 18;
+  return (
+    <View style={[styles.iconBox, { width: size, height: size }]}>
+      <View
+        style={[
+          styles.iconBox,
+          {
+            width: 14 * s,
+            height: 16 * s,
+            borderRadius: 2.5 * s,
+            borderWidth: 1.3 * s,
+            borderColor: color,
+          },
+        ]}>
+        <Text
+          style={[
+            styles.glyphText,
+            { color, fontSize: 5.5 * s, lineHeight: 7 * s },
+          ]}>
+          PDF
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+/** Outlined crossed utensils icon for dining service period rows. */
+export function UtensilsIcon({ color = '#5D635C', size = 15 }: IconProps) {
+  const s = size / 15;
+  return (
+    <View style={[styles.iconBox, { width: size, height: size }]}>
+      <View
+        style={[
+          styles.absolute,
+          {
+            width: 1.4 * s,
+            height: 13 * s,
+            backgroundColor: color,
+            borderRadius: 1 * s,
+            transform: [{ rotate: '45deg' }],
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.absolute,
+          {
+            width: 1.4 * s,
+            height: 13 * s,
+            backgroundColor: color,
+            borderRadius: 1 * s,
+            transform: [{ rotate: '-45deg' }],
+          },
+        ]}
+      />
+      <View
+        style={[
+          styles.absolute,
+          {
+            top: 2 * s,
+            left: 2.2 * s,
+            width: 3.8 * s,
+            height: 3.8 * s,
+            borderTopWidth: 1.2 * s,
+            borderLeftWidth: 1.2 * s,
+            borderColor: color,
+            borderTopLeftRadius: 1.5 * s,
+          },
+        ]}
+      />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   iconBox: {
     justifyContent: 'center',
@@ -1022,6 +1238,9 @@ const styles = StyleSheet.create({
   },
   noBorderBottom: {
     borderBottomWidth: 0,
+  },
+  noBorderLeft: {
+    borderLeftWidth: 0,
   },
   noBorderTop: {
     borderTopWidth: 0,

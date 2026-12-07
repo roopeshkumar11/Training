@@ -35,7 +35,7 @@ const NAV_ITEMS: Array<{
   },
   {
     key: 'calendar',
-    label: 'Schedule',
+    label: 'Experiences',
     renderIcon: color => <CalendarIcon color={color} size={19} />,
   },
   {

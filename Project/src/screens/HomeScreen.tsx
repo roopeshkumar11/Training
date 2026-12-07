@@ -28,8 +28,10 @@ const CARD_DINING_IMAGE = require('../assets/images/card-dining.png');
 const CARD_WELLNESS_IMAGE = require('../assets/images/card-wellness.png');
 const CARD_TRAILS_IMAGE = require('../assets/images/card-trails.png');
 const CARD_LODGES_IMAGE = require('../assets/images/card-lodges.png');
+const HIGHLIGHT_SIGNATURE_DISH_IMAGE = require('../assets/images/highlight-signature-dish.jpg');
+const HIGHLIGHT_RIDGE_WALK_IMAGE = require('../assets/images/highlight-ridge-walk.jpg');
+const HIGHLIGHT_WALK_FARM_IMAGE = require('../assets/images/highlight-walk-farm.jpg');
 
-// Reference Figma frame metrics provided for Home Screen
 export const HOME_FRAME = {
   width: 402,
   height: 1046,
@@ -38,7 +40,6 @@ export const HOME_FRAME = {
   background: '#FFFFFF',
 } as const;
 
-// Reference Figma frame metrics for Hero top action icons
 export const HERO_ICON_FRAME = {
   width: 44,
   height: 45.128204345703125,
@@ -76,14 +77,12 @@ export const HERO_INNER_ICON_FRAME = {
   left: 12,
 } as const;
 
-// Reference Figma frame metrics for "Your Time at SAIJ" + "Highlights" block
 export const CONTENT_SECTION_FRAME = {
   width: 372,
   height: 537,
   horizontalInset: (HOME_FRAME.width - 372) / 2,
 } as const;
 
-// Reference Figma frame metrics for "Your Time at SAIJ" cards strip
 export const CARDS_STRIP_FRAME = {
   width: 816.12451171875,
   height: 216,
@@ -170,6 +169,7 @@ const HIGHLIGHT_ITEMS: HighlightItem[] = [
     category: 'Dining',
     meta: 'ROOTS by Syrco',
     placeholderColor: '#6E6659',
+    image: HIGHLIGHT_SIGNATURE_DISH_IMAGE,
   },
   {
     id: 'ridge-walk',
@@ -177,6 +177,7 @@ const HIGHLIGHT_ITEMS: HighlightItem[] = [
     category: 'Trail',
     meta: '2.5 km',
     placeholderColor: '#9B8E7E',
+    image: HIGHLIGHT_RIDGE_WALK_IMAGE,
   },
   {
     id: 'walk-farm',
@@ -184,6 +185,7 @@ const HIGHLIGHT_ITEMS: HighlightItem[] = [
     category: 'Experiences',
     meta: 'The SAIJ Farm',
     placeholderColor: '#5C644D',
+    image: HIGHLIGHT_WALK_FARM_IMAGE,
   },
 ];
 
@@ -193,8 +195,6 @@ interface HomeScreenProps {
   onSelectTab?: (tab: NavTabKey) => void;
   showBottomBar?: boolean;
 }
-
-const CardSeparator = () => <View style={styles.cardSeparator} />;
 
 function HomeScreen({
   navigation,
@@ -214,6 +214,10 @@ function HomeScreen({
     onSelectTab?.(tab);
     if (tab === 'wellness') {
       navigation?.navigate('Wellness');
+    } else if (tab === 'calendar') {
+      navigation?.navigate('Experiences');
+    } else if (tab === 'dining') {
+      navigation?.navigate('Dining');
     } else if (tab === 'home') {
       navigation?.navigate('Home');
     }
@@ -286,6 +290,7 @@ function HomeScreen({
                 accessibilityRole="button"
                 accessibilityLabel="Notifications"
                 activeOpacity={0.75}
+                onPress={() => navigation?.navigate('Notifications')}
                 style={styles.heroIconButton}>
                 <Image
                   source={ICON_BELL_IMAGE}
@@ -299,6 +304,7 @@ function HomeScreen({
                   accessibilityRole="button"
                   accessibilityLabel="Messages"
                   activeOpacity={0.75}
+                  onPress={() => navigation?.navigate('Chat')}
                   style={styles.heroIconButton}>
                   <Image
                     source={ICON_CHAT_IMAGE}
@@ -362,26 +368,29 @@ function HomeScreen({
           </View>
 
           <View style={styles.cardsContainer}>
-            <FlatList
-              data={TIME_AT_SAIJ_ITEMS}
-              keyExtractor={item => item.id}
+            <ScrollView
               horizontal
               nestedScrollEnabled
-              scrollEnabled
-              directionalLockEnabled
+              keyboardShouldPersistTaps="handled"
               decelerationRate="fast"
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.cardsRow}
-              ItemSeparatorComponent={CardSeparator}
-              renderItem={({ item }) => (
+              contentContainerStyle={styles.cardsRow}>
+              {TIME_AT_SAIJ_ITEMS.map(item => (
                 <TouchableOpacity
+                  key={item.id}
                   accessibilityRole="button"
                   accessibilityLabel={item.title}
                   activeOpacity={0.88}
-                  delayPressIn={80}
                   onPress={() => {
                     if (item.id === 'wellness') {
-                      handleSelectTab('wellness');
+                      onSelectTab?.('wellness');
+                      navigation?.navigate('Wellness');
+                    } else if (item.id === 'experiences') {
+                      onSelectTab?.('calendar');
+                      navigation?.navigate('Experiences');
+                    } else if (item.id === 'dining') {
+                      onSelectTab?.('dining');
+                      navigation?.navigate('Dining');
                     }
                   }}
                   style={[
@@ -410,8 +419,8 @@ function HomeScreen({
                     </>
                   )}
                 </TouchableOpacity>
-              )}
-            />
+              ))}
+            </ScrollView>
           </View>
 
           {/* Highlights */}
@@ -428,6 +437,17 @@ function HomeScreen({
                   accessibilityRole="button"
                   accessibilityLabel={item.title}
                   activeOpacity={0.7}
+                  onPress={() => {
+                    if (item.id === 'walk-farm') {
+                      navigation?.navigate('ExperienceDetail', {
+                        experienceId: 'walk-the-farm',
+                      });
+                    } else if (item.id === 'signature-dish') {
+                      navigation?.navigate('DiningDetail', {
+                        venueId: 'roots-by-syrco',
+                      });
+                    }
+                  }}
                   style={[
                     styles.highlightRow,
                     !isLast && styles.highlightRowBorder,
@@ -623,9 +643,7 @@ const styles = StyleSheet.create({
   cardsRow: {
     paddingRight: CONTENT_SECTION_FRAME.horizontalInset,
     alignItems: 'center',
-  },
-  cardSeparator: {
-    width: CARD_GAP,
+    gap: CARD_GAP,
   },
   categoryCard: {
     width: CARD_WIDTH,

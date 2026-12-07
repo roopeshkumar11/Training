@@ -25,7 +25,6 @@ const GALLERY_IMAGE_2 = require('../assets/images/wellness-gallery-2.jpg');
 const GALLERY_IMAGE_3 = require('../assets/images/wellness-gallery-3.jpg');
 const GALLERY_IMAGE_4 = require('../assets/images/wellness-gallery-4.jpg');
 
-// Reference Figma frame metrics provided for Wellness Screen
 export const WELLNESS_FRAME = {
   width: 402,
   height: 1336,
@@ -34,7 +33,6 @@ export const WELLNESS_FRAME = {
   background: '#FFFFFF',
 } as const;
 
-// Reference Figma frame metrics for Wellness Header Bar
 export const WELLNESS_HEADER_FRAME = {
   width: 402,
   height: 132,
@@ -43,7 +41,6 @@ export const WELLNESS_HEADER_FRAME = {
   background: '#EAE8DC',
 } as const;
 
-// Reference Figma frame metrics for Wellness Hero Banner container (top: 132px)
 export const WELLNESS_HERO_FRAME = {
   width: 402,
   height: 385,
@@ -56,10 +53,9 @@ export const WELLNESS_HERO_FRAME = {
 const HERO_VISIBLE_HEIGHT = WELLNESS_HERO_FRAME.height;
 const HERO_BOTTOM_Y = WELLNESS_HERO_FRAME.top + HERO_VISIBLE_HEIGHT;
 
-// Reference Figma frame metrics for the overlapping white sheet
 export const WELLNESS_SHEET_FRAME = {
   width: 402,
-  height: 817.3421020507812,
+  height: 817,
   angle: '0deg',
   opacity: 1,
   top: 467.66,
@@ -69,7 +65,6 @@ export const WELLNESS_SHEET_FRAME = {
   horizontalPadding: 16,
 } as const;
 
-// Reference Figma frame metrics for Intro copy block
 export const WELLNESS_INTRO_FRAME = {
   width: 370,
   height: 233,

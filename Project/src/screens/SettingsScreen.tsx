@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import {
   Image,
+  Modal,
+  Pressable,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -27,7 +29,6 @@ import { RootTabNavigationProp } from '../navigation/types';
 
 const BACK_ICON_IMAGE = require('../assets/images/icon-back.png');
 
-// Reference Figma frame metrics provided for Settings Screen
 export const SETTINGS_FRAME = {
   width: 402,
   height: 874,
@@ -36,7 +37,6 @@ export const SETTINGS_FRAME = {
   background: '#FFFFFF',
 } as const;
 
-// Reference Figma frame metrics for Settings top header block
 export const SETTINGS_HEADER_FRAME = {
   width: 402,
   height: 290,
@@ -47,7 +47,6 @@ export const SETTINGS_HEADER_FRAME = {
   background: '#7C6A62',
 } as const;
 
-// Reference Figma frame metrics for Back button (top: 82px, left: 16px)
 export const SETTINGS_BACK_BUTTON_FRAME = {
   width: 32,
   height: 32,
@@ -60,7 +59,6 @@ export const SETTINGS_BACK_BUTTON_FRAME = {
   background: '#FFFFFF',
 } as const;
 
-// Reference Figma frame metrics for Push Notifications row (top: 313px, left: 16px)
 export const SETTINGS_ROW_BLOCK_FRAME = {
   width: 370,
   height: 57,
@@ -70,7 +68,6 @@ export const SETTINGS_ROW_BLOCK_FRAME = {
   left: 16,
 } as const;
 
-// Reference Figma frame metrics for Settings menu list (370 x 448)
 export const SETTINGS_MENU_FRAME = {
   width: 370,
   height: 448,
@@ -132,11 +129,42 @@ interface SettingsScreenProps {
   navigation?: RootTabNavigationProp<'Settings'>;
 }
 
+type ConfirmActionType = 'logout' | 'delete';
+
+const CONFIRM_MODAL_CONFIG: Record<
+  ConfirmActionType,
+  {
+    title: string;
+    confirmLabel: string;
+    cancelLabel: string;
+  }
+> = {
+  logout: {
+    title: 'Are you sure you want to\nlog out?',
+    confirmLabel: 'Yes, logout',
+    cancelLabel: "No, don't logout",
+  },
+  delete: {
+    title: 'Are you sure you want to\ndelete your account?',
+    confirmLabel: 'Yes, delete',
+    cancelLabel: "No, don't delete",
+  },
+};
+
 function SettingsScreen({ navigation }: SettingsScreenProps) {
   const insets = useSafeAreaInsets();
   const [pushEnabled, setPushEnabled] = useState(false);
+  const [confirmAction, setConfirmAction] = useState<ConfirmActionType | null>(
+    null,
+  );
 
   const bottomInset = Math.max(insets.bottom, 16);
+  const modalConfig = confirmAction ? CONFIRM_MODAL_CONFIG[confirmAction] : null;
+
+  const handleConfirmAction = () => {
+    setConfirmAction(null);
+    navigation?.navigate('Home');
+  };
 
   return (
     <View style={styles.screen}>
@@ -178,10 +206,10 @@ function SettingsScreen({ navigation }: SettingsScreenProps) {
 
             <View style={styles.profileInfo}>
               <Text style={styles.profileName} numberOfLines={1}>
-                Sarah Anderson
+                Roopesh Kumar
               </Text>
               <Text style={styles.profileEmail} numberOfLines={1}>
-                sarah@gmail.com
+                roopesh.kumar@gmail.com
               </Text>
             </View>
 
@@ -228,10 +256,18 @@ function SettingsScreen({ navigation }: SettingsScreenProps) {
               accessibilityLabel={item.label}
               activeOpacity={0.7}
               onPress={() => {
-                if (item.id === 'change-language') {
+                if (item.id === 'faqs') {
+                  navigation?.navigate('Faq');
+                } else if (item.id === 'saij-stories') {
+                  navigation?.navigate('SaijStories');
+                } else if (item.id === 'change-language') {
                   navigation?.navigate('ChangeLanguage');
                 } else if (item.id === 'terms-policies') {
                   navigation?.navigate('TermsPolicies');
+                } else if (item.id === 'log-out') {
+                  setConfirmAction('logout');
+                } else if (item.id === 'delete-account') {
+                  setConfirmAction('delete');
                 }
               }}
               style={styles.menuRow}>
@@ -249,6 +285,47 @@ function SettingsScreen({ navigation }: SettingsScreenProps) {
           ))}
         </View>
       </ScrollView>
+
+      {/* Log Out / Delete Account Confirmation Modal */}
+      <Modal
+        visible={modalConfig !== null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setConfirmAction(null)}>
+        <Pressable
+          style={styles.modalBackdrop}
+          onPress={() => setConfirmAction(null)}>
+          {modalConfig && (
+            <Pressable style={styles.modalCard} onPress={() => {}}>
+              <Text style={styles.modalTitle}>{modalConfig.title}</Text>
+
+              <View style={styles.modalButtons}>
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityLabel={modalConfig.confirmLabel}
+                  activeOpacity={0.8}
+                  onPress={handleConfirmAction}
+                  style={styles.modalPillButton}>
+                  <Text style={styles.modalPillText}>
+                    {modalConfig.confirmLabel}
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityLabel={modalConfig.cancelLabel}
+                  activeOpacity={0.8}
+                  onPress={() => setConfirmAction(null)}
+                  style={styles.modalPillButton}>
+                  <Text style={styles.modalPillText}>
+                    {modalConfig.cancelLabel}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </Pressable>
+          )}
+        </Pressable>
+      </Modal>
     </View>
   );
 }
@@ -432,6 +509,50 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     fontWeight: '400',
     color: '#3A3D39',
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.36)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 32,
+  },
+  modalCard: {
+    width: '100%',
+    maxWidth: 300,
+    borderRadius: 24,
+    backgroundColor: '#F6F6F7',
+    paddingHorizontal: 20,
+    paddingTop: 26,
+    paddingBottom: 22,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.18,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  modalTitle: {
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '600',
+    color: '#111111',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  modalButtons: {
+    gap: 10,
+  },
+  modalPillButton: {
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: '#E3E3E6',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalPillText: {
+    fontSize: 15,
+    fontWeight: '400',
+    color: '#1C1E1B',
   },
 });
 

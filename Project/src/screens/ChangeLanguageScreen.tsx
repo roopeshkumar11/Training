@@ -17,7 +17,6 @@ import { RootTabNavigationProp } from '../navigation/types';
 
 const BACK_ICON_IMAGE = require('../assets/images/icon-back.png');
 
-// Reference Figma frame metrics provided for Change Language Screen
 export const CHANGE_LANGUAGE_FRAME = {
   width: 402,
   height: 874,

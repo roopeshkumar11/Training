@@ -4,9 +4,26 @@ import {
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
 import BottomNavBar, { NavTabKey } from '../components/BottomNavBar';
+import { InRoomCartProvider } from '../context/InRoomCartContext';
+import BookingConfirmedScreen from '../screens/BookingConfirmedScreen';
+import BookingSummaryScreen from '../screens/BookingSummaryScreen';
 import ChangeLanguageScreen from '../screens/ChangeLanguageScreen';
+import ChatScreen from '../screens/ChatScreen';
+import DiningBookingSummaryScreen from '../screens/DiningBookingSummaryScreen';
+import DiningDetailScreen from '../screens/DiningDetailScreen';
+import DiningScreen from '../screens/DiningScreen';
 import EditProfileScreen from '../screens/EditProfileScreen';
+import ExperienceDetailScreen from '../screens/ExperienceDetailScreen';
+import ExperiencesScreen from '../screens/ExperiencesScreen';
+import FaqScreen from '../screens/FaqScreen';
 import HomeScreen from '../screens/HomeScreen';
+import InRoomDishDetailScreen from '../screens/InRoomDishDetailScreen';
+import NotificationsScreen from '../screens/NotificationsScreen';
+import OrderSummaryScreen from '../screens/OrderSummaryScreen';
+import ReservationConfirmedScreen from '../screens/ReservationConfirmedScreen';
+import SaijStoriesScreen from '../screens/SaijStoriesScreen';
+import SelectDateTimeScreen from '../screens/SelectDateTimeScreen';
+import SelectReservationDetailsScreen from '../screens/SelectReservationDetailsScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import TermsPoliciesScreen from '../screens/TermsPoliciesScreen';
 import WellnessScreen from '../screens/WellnessScreen';
@@ -16,12 +33,16 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
 
 const ROUTE_TO_TAB_KEY: Partial<Record<keyof RootTabParamList, NavTabKey>> = {
   Home: 'home',
+  Experiences: 'calendar',
   Wellness: 'wellness',
+  Dining: 'dining',
 };
 
 const TAB_KEY_TO_ROUTE: Partial<Record<NavTabKey, keyof RootTabParamList>> = {
   home: 'Home',
+  calendar: 'Experiences',
   wellness: 'Wellness',
+  dining: 'Dining',
 };
 
 function CustomFloatingTabBar({
@@ -34,7 +55,21 @@ function CustomFloatingTabBar({
     currentRoute === 'Settings' ||
     currentRoute === 'EditProfile' ||
     currentRoute === 'ChangeLanguage' ||
-    currentRoute === 'TermsPolicies'
+    currentRoute === 'TermsPolicies' ||
+    currentRoute === 'Faq' ||
+    currentRoute === 'SaijStories' ||
+    currentRoute === 'ExperienceDetail' ||
+    currentRoute === 'SelectDateTime' ||
+    currentRoute === 'BookingSummary' ||
+    currentRoute === 'BookingConfirmed' ||
+    currentRoute === 'Notifications' ||
+    currentRoute === 'Chat' ||
+    currentRoute === 'DiningDetail' ||
+    currentRoute === 'SelectReservationDetails' ||
+    currentRoute === 'DiningBookingSummary' ||
+    currentRoute === 'ReservationConfirmed' ||
+    currentRoute === 'InRoomDishDetail' ||
+    currentRoute === 'OrderSummary'
   ) {
     return null;
   }
@@ -74,22 +109,58 @@ const renderCustomTabBar = (props: BottomTabBarProps) => (
 
 function RootNavigator() {
   return (
-    <Tab.Navigator
-      initialRouteName="Home"
-      backBehavior="history"
-      tabBar={renderCustomTabBar}
-      screenOptions={{
-        headerShown: false,
-        animation: 'shift',
-      }}>
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Wellness" component={WellnessScreen} />
-      <Tab.Screen name="Settings" component={SettingsScreen} />
-      <Tab.Screen name="EditProfile" component={EditProfileScreen} />
-      <Tab.Screen name="ChangeLanguage" component={ChangeLanguageScreen} />
-      <Tab.Screen name="TermsPolicies" component={TermsPoliciesScreen} />
-    </Tab.Navigator>
+    <InRoomCartProvider>
+      <Tab.Navigator
+        initialRouteName="Home"
+        backBehavior="history"
+        tabBar={renderCustomTabBar}
+        screenOptions={{
+          headerShown: false,
+          animation: 'shift',
+        }}>
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Experiences" component={ExperiencesScreen} />
+        <Tab.Screen
+          name="ExperienceDetail"
+          component={ExperienceDetailScreen}
+        />
+        <Tab.Screen name="SelectDateTime" component={SelectDateTimeScreen} />
+        <Tab.Screen name="BookingSummary" component={BookingSummaryScreen} />
+        <Tab.Screen
+          name="BookingConfirmed"
+          component={BookingConfirmedScreen}
+        />
+        <Tab.Screen name="Wellness" component={WellnessScreen} />
+        <Tab.Screen name="Dining" component={DiningScreen} />
+        <Tab.Screen name="DiningDetail" component={DiningDetailScreen} />
+        <Tab.Screen
+          name="SelectReservationDetails"
+          component={SelectReservationDetailsScreen}
+        />
+        <Tab.Screen
+          name="DiningBookingSummary"
+          component={DiningBookingSummaryScreen}
+        />
+        <Tab.Screen
+          name="ReservationConfirmed"
+          component={ReservationConfirmedScreen}
+        />
+        <Tab.Screen
+          name="InRoomDishDetail"
+          component={InRoomDishDetailScreen}
+        />
+        <Tab.Screen name="OrderSummary" component={OrderSummaryScreen} />
+        <Tab.Screen name="Settings" component={SettingsScreen} />
+        <Tab.Screen name="EditProfile" component={EditProfileScreen} />
+        <Tab.Screen name="ChangeLanguage" component={ChangeLanguageScreen} />
+        <Tab.Screen name="TermsPolicies" component={TermsPoliciesScreen} />
+        <Tab.Screen name="Faq" component={FaqScreen} />
+        <Tab.Screen name="SaijStories" component={SaijStoriesScreen} />
+        <Tab.Screen name="Notifications" component={NotificationsScreen} />
+        <Tab.Screen name="Chat" component={ChatScreen} />
+      </Tab.Navigator>
+    </InRoomCartProvider>
   );
-};
+}
 
 export default RootNavigator;
