@@ -216,6 +216,10 @@ function HomeScreen({
       navigation?.navigate('Wellness');
     } else if (tab === 'calendar') {
       navigation?.navigate('Experiences');
+    } else if (tab === 'trails') {
+      navigation?.navigate('Trails');
+    } else if (tab === 'stay') {
+      navigation?.navigate('Stay');
     } else if (tab === 'dining') {
       navigation?.navigate('Dining');
     } else if (tab === 'home') {
@@ -388,6 +392,12 @@ function HomeScreen({
                     } else if (item.id === 'experiences') {
                       onSelectTab?.('calendar');
                       navigation?.navigate('Experiences');
+                    } else if (item.id === 'trails') {
+                      onSelectTab?.('trails');
+                      navigation?.navigate('Trails');
+                    } else if (item.id === 'lodges') {
+                      onSelectTab?.('stay');
+                      navigation?.navigate('Stay');
                     } else if (item.id === 'dining') {
                       onSelectTab?.('dining');
                       navigation?.navigate('Dining');
@@ -446,6 +456,8 @@ function HomeScreen({
                       navigation?.navigate('DiningDetail', {
                         venueId: 'roots-by-syrco',
                       });
+                    } else if (item.id === 'ridge-walk') {
+                      navigation?.navigate('Trails');
                     }
                   }}
                   style={[

@@ -3,6 +3,12 @@ import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 export type RootTabParamList = {
   Home: undefined;
   Experiences: undefined;
+  Trails:
+    | { title?: string; description?: string; kind?: 'trails' | 'stay' }
+    | undefined;
+  Stay:
+    | { title?: string; description?: string; kind?: 'trails' | 'stay' }
+    | undefined;
   ExperienceDetail: { experienceId?: string } | undefined;
   SelectDateTime: { experienceId?: string } | undefined;
   BookingSummary:

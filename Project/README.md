@@ -56,6 +56,7 @@ Project/
         ├── BookingSummaryScreen.tsx
         ├── ChangeLanguageScreen.tsx
         ├── ChatScreen.tsx
+        ├── ComingSoonScreen.tsx
         ├── DiningBookingSummaryScreen.tsx
         ├── DiningDetailScreen.tsx
         ├── DiningScreen.tsx

@@ -9,6 +9,7 @@ import BookingConfirmedScreen from '../screens/BookingConfirmedScreen';
 import BookingSummaryScreen from '../screens/BookingSummaryScreen';
 import ChangeLanguageScreen from '../screens/ChangeLanguageScreen';
 import ChatScreen from '../screens/ChatScreen';
+import ComingSoonScreen from '../screens/ComingSoonScreen';
 import DiningBookingSummaryScreen from '../screens/DiningBookingSummaryScreen';
 import DiningDetailScreen from '../screens/DiningDetailScreen';
 import DiningScreen from '../screens/DiningScreen';
@@ -34,6 +35,8 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
 const ROUTE_TO_TAB_KEY: Partial<Record<keyof RootTabParamList, NavTabKey>> = {
   Home: 'home',
   Experiences: 'calendar',
+  Trails: 'trails',
+  Stay: 'stay',
   Wellness: 'wellness',
   Dining: 'dining',
 };
@@ -41,6 +44,8 @@ const ROUTE_TO_TAB_KEY: Partial<Record<keyof RootTabParamList, NavTabKey>> = {
 const TAB_KEY_TO_ROUTE: Partial<Record<NavTabKey, keyof RootTabParamList>> = {
   home: 'Home',
   calendar: 'Experiences',
+  trails: 'Trails',
+  stay: 'Stay',
   wellness: 'Wellness',
   dining: 'Dining',
 };
@@ -120,6 +125,26 @@ function RootNavigator() {
         }}>
         <Tab.Screen name="Home" component={HomeScreen} />
         <Tab.Screen name="Experiences" component={ExperiencesScreen} />
+        <Tab.Screen
+          name="Trails"
+          component={ComingSoonScreen}
+          initialParams={{
+            title: 'Trails',
+            kind: 'trails',
+            description:
+              'Curated Jebel Jais mountain trails and guided routes are coming soon.',
+          }}
+        />
+        <Tab.Screen
+          name="Stay"
+          component={ComingSoonScreen}
+          initialParams={{
+            title: 'Stay',
+            kind: 'stay',
+            description:
+              'Mountain lodge details and stay services are coming soon.',
+          }}
+        />
         <Tab.Screen
           name="ExperienceDetail"
           component={ExperienceDetailScreen}
