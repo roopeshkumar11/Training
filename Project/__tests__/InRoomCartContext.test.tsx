@@ -1,147 +1,148 @@
+
 import React from 'react';
-import ReactTestRenderer from 'react-test-renderer';
+import TestRenderer from 'react-test-renderer';
 import { IN_ROOM_DISHES } from '../src/data/dining';
 import {
   InRoomCartProvider,
   useInRoomCart,
 } from '../src/context/InRoomCartContext';
 
-type CartValue = ReturnType<typeof useInRoomCart>;
+// Get cart data for testing
+let cart: ReturnType<typeof useInRoomCart>;
 
-async function renderCartHarness() {
-  let cart!: CartValue;
+function TestComponent() {
+  cart = useInRoomCart();
+  return null;
+}
 
-  function Harness() {
-    cart = useInRoomCart();
-    return null;
-  }
+// Render cart before testing
+async function setupCart() {
+  let renderer: TestRenderer.ReactTestRenderer;
 
-  let renderer!: ReactTestRenderer.ReactTestRenderer;
-  await ReactTestRenderer.act(async () => {
-    renderer = ReactTestRenderer.create(
+  await TestRenderer.act(async () => {
+    renderer = TestRenderer.create(
       <InRoomCartProvider>
-        <Harness />
-      </InRoomCartProvider>,
+        <TestComponent />
+      </InRoomCartProvider>
     );
   });
 
-  return {
-    getCart: () => cart,
-    unmount: async () => {
-      await ReactTestRenderer.act(async () => {
-        renderer.unmount();
-      });
-    },
-  };
+  return renderer!;
 }
 
 describe('InRoomCartContext', () => {
-  test('starts with an empty cart', async () => {
-    const { getCart, unmount } = await renderCartHarness();
 
-    expect(getCart().totalItems).toBe(0);
-    expect(getCart().subtotal).toBe(0);
-    expect(getCart().firstCartImage).toBeNull();
-    expect(getCart().getQuantity(IN_ROOM_DISHES[0].id)).toBe(0);
+  // Test 1: Empty cart
+  test('starts with empty cart', async () => {
+    const renderer = await setupCart();
 
-    await unmount();
+    expect(cart.totalItems).toBe(0);
+    expect(cart.subtotal).toBe(0);
+    expect(cart.firstCartImage).toBeNull();
+    expect(cart.getQuantity(IN_ROOM_DISHES[0].id)).toBe(0);
+
+    await TestRenderer.act(async () => renderer.unmount());
   });
 
-  test('increments dishes, computes totals, and supports custom unitPrice', async () => {
+
+  // Test 2: Add dishes and calculate price
+  test('adds dishes and calculates total price', async () => {
+    const renderer = await setupCart();
+
     const firstDish = IN_ROOM_DISHES[0];
     const secondDish = IN_ROOM_DISHES[1];
-    const { getCart, unmount } = await renderCartHarness();
 
-    await ReactTestRenderer.act(async () => {
-      getCart().incrementDish(firstDish.id);
-    });
-    await ReactTestRenderer.act(async () => {
-      getCart().incrementDish(firstDish.id);
-    });
-    await ReactTestRenderer.act(async () => {
-      getCart().incrementDish(secondDish.id, 700);
+    await TestRenderer.act(async () => {
+      cart.incrementDish(firstDish.id);
+      cart.incrementDish(firstDish.id);
+      cart.incrementDish(secondDish.id, 700);
     });
 
-    expect(getCart().getQuantity(firstDish.id)).toBe(2);
-    expect(getCart().getQuantity(secondDish.id)).toBe(1);
-    expect(getCart().totalItems).toBe(3);
-    expect(getCart().subtotal).toBe(firstDish.price * 2 + 700);
-    expect(getCart().firstCartImage).toBe(firstDish.image);
+    expect(cart.getQuantity(firstDish.id)).toBe(2);
+    expect(cart.getQuantity(secondDish.id)).toBe(1);
+    expect(cart.totalItems).toBe(3);
+    expect(cart.subtotal).toBe(firstDish.price * 2 + 700);
+    expect(cart.firstCartImage).toBe(firstDish.image);
 
-    await unmount();
+    await TestRenderer.act(async () => renderer.unmount());
   });
 
-  test('decrements dish quantity and removes item when quantity reaches zero', async () => {
+
+  // Test 3: Remove dishes
+  test('decreases quantity and removes dish at zero', async () => {
+    const renderer = await setupCart();
     const dish = IN_ROOM_DISHES[0];
-    const { getCart, unmount } = await renderCartHarness();
 
-    await ReactTestRenderer.act(async () => {
-      getCart().incrementDish(dish.id);
-    });
-    await ReactTestRenderer.act(async () => {
-      getCart().incrementDish(dish.id);
+    await TestRenderer.act(async () => {
+      cart.incrementDish(dish.id);
+      cart.incrementDish(dish.id);
     });
 
-    await ReactTestRenderer.act(async () => {
-      getCart().decrementDish(dish.id);
+    await TestRenderer.act(async () => {
+      cart.decrementDish(dish.id);
     });
-    expect(getCart().getQuantity(dish.id)).toBe(1);
-    expect(getCart().totalItems).toBe(1);
 
-    await ReactTestRenderer.act(async () => {
-      getCart().decrementDish(dish.id);
+    expect(cart.getQuantity(dish.id)).toBe(1);
+    expect(cart.totalItems).toBe(1);
+
+    await TestRenderer.act(async () => {
+      cart.decrementDish(dish.id);
     });
-    expect(getCart().getQuantity(dish.id)).toBe(0);
-    expect(getCart().totalItems).toBe(0);
-    expect(getCart().subtotal).toBe(0);
-    expect(getCart().firstCartImage).toBeNull();
-    expect(getCart().items[dish.id]).toBeUndefined();
 
-    // Decrementing a dish not in the cart is a safe no-op.
-    await ReactTestRenderer.act(async () => {
-      getCart().decrementDish(dish.id);
+    expect(cart.getQuantity(dish.id)).toBe(0);
+    expect(cart.totalItems).toBe(0);
+    expect(cart.subtotal).toBe(0);
+    expect(cart.firstCartImage).toBeNull();
+    expect(cart.items[dish.id]).toBeUndefined();
+
+    // Decrement when cart is empty
+    await TestRenderer.act(async () => {
+      cart.decrementDish(dish.id);
     });
-    expect(getCart().totalItems).toBe(0);
 
-    await unmount();
+    expect(cart.totalItems).toBe(0);
+
+    await TestRenderer.act(async () => renderer.unmount());
   });
 
-  test('clearCart resets all items and totals', async () => {
-    const { getCart, unmount } = await renderCartHarness();
 
-    await ReactTestRenderer.act(async () => {
-      getCart().incrementDish(IN_ROOM_DISHES[0].id);
-      getCart().incrementDish(IN_ROOM_DISHES[2].id);
-    });
-    expect(getCart().totalItems).toBe(2);
+  // Test 4: Clear cart
+  test('clears all cart items', async () => {
+    const renderer = await setupCart();
 
-    await ReactTestRenderer.act(async () => {
-      getCart().clearCart();
+    await TestRenderer.act(async () => {
+      cart.incrementDish(IN_ROOM_DISHES[0].id);
+      cart.incrementDish(IN_ROOM_DISHES[2].id);
     });
 
-    expect(getCart().totalItems).toBe(0);
-    expect(getCart().subtotal).toBe(0);
-    expect(getCart().firstCartImage).toBeNull();
-    expect(getCart().items).toEqual({});
+    expect(cart.totalItems).toBe(2);
 
-    await unmount();
+    await TestRenderer.act(async () => {
+      cart.clearCart();
+    });
+
+    expect(cart.totalItems).toBe(0);
+    expect(cart.subtotal).toBe(0);
+    expect(cart.firstCartImage).toBeNull();
+    expect(cart.items).toEqual({});
+
+    await TestRenderer.act(async () => renderer.unmount());
   });
 
-  test('throws an error when useInRoomCart is used outside InRoomCartProvider', async () => {
-    const consoleErrorSpy = jest
-      .spyOn(console, 'error')
-      .mockImplementation(() => {});
 
-    let caughtError: Error | null = null;
+  // Test 5: Check error without Provider
+  test('throws error outside Provider', async () => {
+    let error: Error | null = null;
+    let renderer: TestRenderer.ReactTestRenderer | undefined;
 
-    class TestErrorBoundary extends React.Component<
+    class ErrorBoundary extends React.Component<
       { children: React.ReactNode },
       { hasError: boolean }
     > {
       state = { hasError: false };
 
-      static getDerivedStateFromError(error: Error) {
-        caughtError = error;
+      static getDerivedStateFromError(err: Error) {
+        error = err;
         return { hasError: true };
       }
 
@@ -150,32 +151,33 @@ describe('InRoomCartContext', () => {
       }
     }
 
-    function InvalidConsumer() {
+    function InvalidComponent() {
       useInRoomCart();
       return null;
     }
 
-    let renderer!: ReactTestRenderer.ReactTestRenderer;
+    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
     try {
-      await ReactTestRenderer.act(async () => {
-        renderer = ReactTestRenderer.create(
-          <TestErrorBoundary>
-            <InvalidConsumer />
-          </TestErrorBoundary>,
+      await TestRenderer.act(async () => {
+        renderer = TestRenderer.create(
+          <ErrorBoundary>
+            <InvalidComponent />
+          </ErrorBoundary>
         );
       });
 
-      expect(caughtError).toBeInstanceOf(Error);
-      expect(caughtError?.message).toBe(
-        'useInRoomCart must be used inside InRoomCartProvider',
+      expect(error).toBeInstanceOf(Error);
+      expect(error?.message).toBe(
+        'useInRoomCart must be used inside InRoomCartProvider'
       );
     } finally {
       if (renderer) {
-        await ReactTestRenderer.act(async () => {
-          renderer.unmount();
-        });
+        await TestRenderer.act(async () => renderer!.unmount());
       }
-      consoleErrorSpy.mockRestore();
+
+      consoleSpy.mockRestore();
     }
   });
+
 });

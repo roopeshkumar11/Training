@@ -1,50 +1,64 @@
+
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
 import { Text, TouchableOpacity } from 'react-native';
 import BottomNavBar, { NavTabKey } from '../src/components/BottomNavBar';
 
 describe('BottomNavBar', () => {
-  test('renders all 6 tabs and shows text label only for the active tab', async () => {
+
+  test('renders 6 tabs and shows label only for active tab', async () => {
     const onSelectTab = jest.fn();
-    let renderer!: ReactTestRenderer.ReactTestRenderer;
+
+    let renderer: ReactTestRenderer.ReactTestRenderer;
 
     await ReactTestRenderer.act(async () => {
       renderer = ReactTestRenderer.create(
-        <BottomNavBar activeTab="dining" onSelectTab={onSelectTab} />,
+        <BottomNavBar
+          activeTab="dining"
+          onSelectTab={onSelectTab}
+        />
       );
     });
 
-    const tabs = renderer.root.findAllByType(TouchableOpacity);
-    expect(tabs).toHaveLength(6);
+    // Check total tabs
+    const tabs = renderer!.root.findAllByType(TouchableOpacity);
+    expect(tabs.length).toBe(6);
 
-    const selectedTabs = tabs.filter(
-      tab => tab.props.accessibilityState?.selected === true,
+    // Check active tab
+    const activeTab = tabs.filter(
+      tab => tab.props.accessibilityState?.selected
     );
-    expect(selectedTabs).toHaveLength(1);
-    expect(selectedTabs[0].props.accessibilityLabel).toBe('Dining');
 
-    const visibleLabels = renderer.root
-      .findAllByType(Text)
-      .map(node => node.props.children);
-    expect(visibleLabels).toEqual(['Dining']);
+    expect(activeTab.length).toBe(1);
+    expect(activeTab[0].props.accessibilityLabel).toBe('Dining');
+
+    // Check visible text
+    const labels = renderer!.root.findAllByType(Text);
+
+    expect(labels.map(item => item.props.children)).toEqual(['Dining']);
 
     await ReactTestRenderer.act(async () => {
-      renderer.unmount();
+      renderer!.unmount();
     });
   });
 
-  test('calls onSelectTab with the pressed tab key', async () => {
+
+  test('calls onSelectTab when a tab is pressed', async () => {
     const onSelectTab = jest.fn<void, [NavTabKey]>();
-    let renderer!: ReactTestRenderer.ReactTestRenderer;
+
+    let renderer: ReactTestRenderer.ReactTestRenderer;
 
     await ReactTestRenderer.act(async () => {
       renderer = ReactTestRenderer.create(
-        <BottomNavBar activeTab="home" onSelectTab={onSelectTab} />,
+        <BottomNavBar
+          activeTab="home"
+          onSelectTab={onSelectTab}
+        />
       );
     });
 
-    const trailsTab = renderer.root.findByProps({
-      accessibilityLabel: 'Trails',
+    const trailsTab = renderer!.root.findByProps({
+      accessibilityLabel: 'Trails'
     });
 
     await ReactTestRenderer.act(async () => {
@@ -55,7 +69,8 @@ describe('BottomNavBar', () => {
     expect(onSelectTab).toHaveBeenCalledWith('trails');
 
     await ReactTestRenderer.act(async () => {
-      renderer.unmount();
+      renderer!.unmount();
     });
   });
+
 });
