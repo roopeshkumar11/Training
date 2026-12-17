@@ -1,0 +1,35 @@
+appId: com.demoproject
+name: Sleep Audio Player and Shop Product Flow
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "welcome-create-account-btn"
+- assertVisible: "Dr. Arshia!"
+- tapOn:
+    id: "home-sleep-card"
+- assertVisible: "Calm"
+- tapOn:
+    id: "audio-play-pause-btn"
+- assertVisible: "▶"
+- tapOn:
+    id: "audio-close-btn"
+- assertVisible: "How are you feeling today?"
+- tapOn:
+    id: "home-tab-shop"
+- assertVisible: "Aromatherapy Diffuser"
+- assertVisible: "$39.99"
+- tapOn:
+    id: "product-favorite-btn"
+- assertVisible: "♥"
+- tapOn:
+    id: "product-qty-plus"
+- tapOn:
+    id: "product-qty-plus"
+- assertVisible: "2"
+- tapOn:
+    id: "product-qty-minus"
+- assertVisible: "1"
+- tapOn:
+    id: "product-add-to-cart-btn"
+- assertVisible: "How are you feeling today?"

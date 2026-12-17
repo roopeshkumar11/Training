@@ -59,6 +59,7 @@ export const ActiveMovementScreen: React.FC<ActiveMovementScreenProps> = ({
         {/* Back Button */}
         <View style={styles.headerRow}>
           <TouchableOpacity
+            testID="active-back-btn"
             style={styles.backButton}
             onPress={onClose}
             activeOpacity={0.75}
@@ -75,6 +76,7 @@ export const ActiveMovementScreen: React.FC<ActiveMovementScreenProps> = ({
           </Text>
 
           <TouchableOpacity
+            testID="active-timer-toggle"
             activeOpacity={0.8}
             onPress={() => setIsRunning(!isRunning)}
             style={styles.timerTouch}
@@ -115,6 +117,7 @@ export const ActiveMovementScreen: React.FC<ActiveMovementScreenProps> = ({
 
           {/* Muted Finish Button */}
           <TouchableOpacity
+            testID="active-finish-btn"
             style={styles.finishButton}
             activeOpacity={0.85}
             onPress={onFinish}

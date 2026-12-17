@@ -1,0 +1,18 @@
+appId: com.demoproject
+name: Welcome and Home Check-in Flow
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Create New Account"
+- assertVisible: "I'm already a Member"
+- tapOn:
+    id: "welcome-terms-checkbox"
+- assertVisible: "✓"
+- tapOn:
+    id: "welcome-create-account-btn"
+- assertVisible: "Welcome Back"
+- assertVisible: "Dr. Arshia!"
+- assertVisible: "How are you feeling today?"
+- tapOn:
+    id: "home-mood-great"
+- assertVisible: "Great"

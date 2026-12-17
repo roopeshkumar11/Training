@@ -78,6 +78,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         {/* Action Buttons */}
         <View style={styles.buttonGroup}>
           <TouchableOpacity
+            testID="welcome-create-account-btn"
             style={styles.primaryButton}
             activeOpacity={0.85}
             onPress={onGetStarted}
@@ -86,6 +87,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="welcome-login-btn"
             style={styles.secondaryButton}
             activeOpacity={0.8}
             onPress={onLogin}
@@ -96,6 +98,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
         {/* Terms Checkbox Row */}
         <TouchableOpacity
+          testID="welcome-terms-checkbox"
           style={styles.checkboxRow}
           activeOpacity={0.8}
           onPress={() => setAgreedToTerms(!agreedToTerms)}

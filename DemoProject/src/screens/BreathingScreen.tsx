@@ -131,6 +131,7 @@ export const BreathingScreen: React.FC<BreathingScreenProps> = ({
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
             <TouchableOpacity
+              testID="breathing-back-btn"
               style={styles.backButton}
               onPress={onBack}
               activeOpacity={0.75}
@@ -141,6 +142,7 @@ export const BreathingScreen: React.FC<BreathingScreenProps> = ({
           </View>
 
           <TouchableOpacity
+            testID="breathing-skip-btn"
             style={styles.skipButton}
             onPress={onSkip}
             activeOpacity={0.75}
@@ -219,6 +221,7 @@ export const BreathingScreen: React.FC<BreathingScreenProps> = ({
         {/* BOTTOM PAUSE CONTROL & HOME INDICATOR */}
         <View style={styles.bottomSection}>
           <TouchableOpacity
+            testID="breathing-pause-btn"
             style={styles.pauseButton}
             activeOpacity={0.8}
             onPress={() => setIsPaused(!isPaused)}

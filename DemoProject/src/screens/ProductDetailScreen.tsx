@@ -74,6 +74,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
           {/* Header Row: Back on left, Favorite & Share on right */}
           <View style={styles.headerRow}>
             <TouchableOpacity
+              testID="product-back-btn"
               style={styles.circleButton}
               onPress={onBack}
               activeOpacity={0.75}
@@ -83,6 +84,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
 
             <View style={styles.headerRightActions}>
               <TouchableOpacity
+                testID="product-favorite-btn"
                 style={styles.circleButton}
                 activeOpacity={0.75}
                 onPress={() => setIsFavorite(!isFavorite)}
@@ -241,6 +243,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
         {/* Quantity Stepper */}
         <View style={styles.quantityStepper}>
           <TouchableOpacity
+            testID="product-qty-minus"
             style={styles.stepBtn}
             onPress={() => setQuantity((prev) => (prev > 0 ? prev - 1 : 0))}
             activeOpacity={0.7}
@@ -248,9 +251,12 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
             <Text style={styles.stepBtnText}>−</Text>
           </TouchableOpacity>
 
-          <Text style={styles.qtyText}>{quantity}</Text>
+          <Text testID="product-qty-value" style={styles.qtyText}>
+            {quantity}
+          </Text>
 
           <TouchableOpacity
+            testID="product-qty-plus"
             style={styles.stepBtn}
             onPress={() => setQuantity((prev) => prev + 1)}
             activeOpacity={0.7}
@@ -261,6 +267,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
 
         {/* Add to Cart Button */}
         <TouchableOpacity
+          testID="product-add-to-cart-btn"
           style={styles.addToCartBtn}
           activeOpacity={0.85}
           onPress={() => onAddToCart && onAddToCart(quantity || 1)}

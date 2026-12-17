@@ -1,0 +1,38 @@
+appId: com.demoproject
+name: Full App End-to-End Smoke Journey
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Create New Account"
+- tapOn:
+    id: "welcome-create-account-btn"
+- assertVisible: "Dr. Arshia!"
+- tapOn:
+    id: "home-mood-good"
+- scrollUntilVisible:
+    element:
+      id: "home-submit-btn"
+    direction: DOWN
+- tapOn:
+    id: "home-submit-btn"
+- assertVisible: "Start"
+- tapOn:
+    id: "timer-start-btn"
+- assertVisible: "Full Body Movement"
+- tapOn:
+    id: "active-finish-btn"
+- assertVisible: "Breathing"
+- tapOn:
+    id: "breathing-skip-btn"
+- assertVisible: "Aromatherapy Diffuser"
+- tapOn:
+    id: "product-qty-plus"
+- tapOn:
+    id: "product-add-to-cart-btn"
+- assertVisible: "Dr. Arshia!"
+- tapOn:
+    id: "home-sleep-card"
+- assertVisible: "Calm"
+- tapOn:
+    id: "audio-back-btn"
+- assertVisible: "Dr. Arshia!"

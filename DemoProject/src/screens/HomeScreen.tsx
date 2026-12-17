@@ -112,6 +112,7 @@ export const HomeScreen: React.FC<{
                   return (
                     <TouchableOpacity
                       key={m.id}
+                      testID={`home-mood-${m.id}`}
                       style={styles.moodItem}
                       activeOpacity={0.7}
                       onPress={() => setSelectedMood(m.label)}
@@ -153,6 +154,7 @@ export const HomeScreen: React.FC<{
           <View style={styles.twoCardsRow}>
             {/* Energy Card */}
             <TouchableOpacity
+              testID="home-energy-card"
               style={styles.actionCard}
               activeOpacity={0.8}
               onPress={onNavigateToTimer}
@@ -168,6 +170,7 @@ export const HomeScreen: React.FC<{
 
             {/* Sleep Card */}
             <TouchableOpacity
+              testID="home-sleep-card"
               style={styles.actionCard}
               activeOpacity={0.8}
               onPress={onNavigateToAudio}
@@ -239,6 +242,7 @@ export const HomeScreen: React.FC<{
 
           {/* Submit Button */}
           <TouchableOpacity
+            testID="home-submit-btn"
             style={styles.submitBtn}
             activeOpacity={0.85}
             onPress={onNavigateToTimer}
@@ -257,6 +261,7 @@ export const HomeScreen: React.FC<{
           <View style={styles.bottomNavWaveOverlay}>
             {/* Left Elevated Home Button with Arch */}
             <TouchableOpacity
+              testID="home-tab-home"
               style={styles.elevatedHomeBtn}
               activeOpacity={0.85}
               onPress={() => setActiveTab('home')}
@@ -269,6 +274,7 @@ export const HomeScreen: React.FC<{
 
             {/* Course */}
             <TouchableOpacity
+              testID="home-tab-course"
               style={styles.navTab}
               activeOpacity={0.7}
               onPress={() => {
@@ -286,6 +292,7 @@ export const HomeScreen: React.FC<{
 
             {/* Shop */}
             <TouchableOpacity
+              testID="home-tab-shop"
               style={styles.navTab}
               activeOpacity={0.7}
               onPress={() => {
@@ -303,6 +310,7 @@ export const HomeScreen: React.FC<{
 
             {/* Community */}
             <TouchableOpacity
+              testID="home-tab-community"
               style={styles.navTab}
               activeOpacity={0.7}
               onPress={() => {
@@ -320,6 +328,7 @@ export const HomeScreen: React.FC<{
 
             {/* Profile */}
             <TouchableOpacity
+              testID="home-tab-profile"
               style={styles.navTab}
               activeOpacity={0.7}
               onPress={() => setActiveTab('profile')}

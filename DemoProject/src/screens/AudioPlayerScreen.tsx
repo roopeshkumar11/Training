@@ -86,6 +86,7 @@ export const AudioPlayerScreen: React.FC<AudioPlayerScreenProps> = ({
         {/* TOP HEADER: Frosted Back Button & Close Button */}
         <View style={styles.headerRow}>
           <TouchableOpacity
+            testID="audio-back-btn"
             style={styles.frostedCircleBtn}
             onPress={onBack}
             activeOpacity={0.75}
@@ -94,6 +95,7 @@ export const AudioPlayerScreen: React.FC<AudioPlayerScreenProps> = ({
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="audio-close-btn"
             style={styles.frostedCircleBtn}
             onPress={onClose}
             activeOpacity={0.75}
@@ -154,6 +156,7 @@ export const AudioPlayerScreen: React.FC<AudioPlayerScreenProps> = ({
 
             {/* Play / Pause Large White Button */}
             <TouchableOpacity
+              testID="audio-play-pause-btn"
               style={styles.playPauseBtn}
               activeOpacity={0.85}
               onPress={() => setIsPlaying(!isPlaying)}

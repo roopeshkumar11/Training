@@ -58,6 +58,7 @@ export const TimerSetupScreen: React.FC<TimerSetupScreenProps> = ({
         {/* Top Header with Clean Back Button */}
         <View style={[styles.header, { paddingTop: topPadding }]}>
           <TouchableOpacity
+            testID="timer-back-btn"
             style={styles.backButton}
             onPress={onBack}
             activeOpacity={0.7}
@@ -100,6 +101,7 @@ export const TimerSetupScreen: React.FC<TimerSetupScreenProps> = ({
           ]}
         >
           <TouchableOpacity
+            testID="timer-start-btn"
             style={styles.startButton}
             activeOpacity={0.85}
             onPress={() => onStart?.(0)}
@@ -108,6 +110,7 @@ export const TimerSetupScreen: React.FC<TimerSetupScreenProps> = ({
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="timer-skip-btn"
             style={styles.skipButton}
             activeOpacity={0.6}
             onPress={onSkip}

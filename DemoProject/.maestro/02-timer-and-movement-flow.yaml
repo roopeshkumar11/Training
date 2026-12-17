@@ -1,0 +1,28 @@
+appId: com.demoproject
+name: Energy Timer, Active Movement, and Breathing Flow
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "welcome-login-btn"
+- assertVisible: "Dr. Arshia!"
+- tapOn:
+    id: "home-energy-card"
+- assertVisible: "Start"
+- assertVisible: "Skip"
+- tapOn:
+    id: "timer-start-btn"
+- assertVisible: "Full Body Movement"
+- assertVisible: "Good Progress"
+- tapOn:
+    id: "active-timer-toggle"
+- tapOn:
+    id: "active-finish-btn"
+- assertVisible: "Breathing"
+- assertVisible: "Meditate for 30 minutes"
+- tapOn:
+    id: "breathing-pause-btn"
+- assertVisible: "▶"
+- tapOn:
+    id: "breathing-skip-btn"
+- assertVisible: "Aromatherapy Diffuser"
