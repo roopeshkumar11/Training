@@ -20,6 +20,11 @@ A structured repository containing daily learning modules, hands-on practice cod
 | **[firstWeakProject](./firstWeakProject)** | **Week 1 Capstone Project** | Authentication Login Form, FakeStore API integration via Axios, Product Cards, Android APK build | React Native CLI, TypeScript, Axios |
 | **[days6and7](./days6and7)** | React Navigation Deep Dive | `@react-navigation/native-stack`, Type-safe routes (`RootStackParamList`), Navigation between screens | React Native CLI, React Navigation v7 |
 | **[SecondWeekProject](./SecondWeekProject)** | **Week 2 Capstone Project** | Full-Featured E-Commerce App: Bottom Tabs, Nested Stacks, DummyJSON API, Search, Categories, Cart, Checkout | React Native CLI, TypeScript, React Navigation v7, Ionicons |
+| **[Advanced](./Advanced)** | Advanced React Native Topics | Background Tasks, Deep Linking, Native Modules, Notifications, Offline-First, Security Storage (`App`, `MyApp`) | React Native CLI, TypeScript |
+| **[NativeModule](./NativeModule)** | Native Modules | Custom native bridge & platform-specific module integration | React Native CLI, TypeScript |
+| **[DemoProject](./DemoProject)** | Wellness & Mindfulness App | Welcome, Home, Breathing, Timer Setup, Active Movement, Audio Player, Product Detail, Maestro E2E tests | React Native CLI, TypeScript, Maestro, Jest |
+| **[Project](./Project)** | Hospitality & Resort App | Dining, Experiences, Wellness, In-Room Ordering, Bookings/Reservations, Chat, Stories, Multi-language & Settings | React Native CLI, TypeScript, Context API, Jest |
+| **[Revision](./Revision)** | TypeScript Revision | Basics, Types & Interfaces, Functions, Arrays & Loops, Classes, Generics | TypeScript |
 
 ---
 
@@ -52,6 +57,28 @@ A mobile storefront application focused on authentication and asynchronous data 
 - **API Integration**: Real-time product fetching from FakeStore API using **Axios**.
 - **Component Reusability**: Modular Card component displaying product image, title, price, and category.
 - **Android Release Build**: Configured standalone APK release generation (`gradlew assembleRelease`).
+
+---
+
+### 🏨 Hospitality & Resort App (`Project`)
+📁 **Folder**: [`Project`](./Project)
+
+A multi-screen hospitality and resort companion app built with React Native CLI and TypeScript:
+
+- **Core Experiences**: Home, Dining, In-Room Dish Details, Experiences, Wellness, and Saij Stories.
+- **Booking & Ordering**: Reservation details, date/time selection, booking & dining summaries, order summaries, and confirmation screens.
+- **Support & Account**: In-app Chat, Notifications, FAQs, Edit Profile, Change Language, Settings, and Terms & Policies.
+- **Testing**: Includes Jest unit tests (`__tests__/`) for components, context (`InRoomCartContext`), and data helpers.
+
+---
+
+### 🧘 Wellness & Mindfulness App (`DemoProject`)
+📁 **Folder**: [`DemoProject`](./DemoProject)
+
+A wellness-focused mobile app featuring rich media assets and automated E2E testing:
+
+- **Screens**: Welcome, Home, Breathing, Timer Setup, Active Movement, Audio Player, and Product Detail.
+- **E2E Testing**: Configured with Maestro flows (`.maestro/`) covering welcome, timer/movement, audio/product, and full end-to-end journeys.
 
 ---
 
@@ -96,6 +123,21 @@ Multi-screen app architecture:
 - Configuring `@react-navigation/native` and `@react-navigation/native-stack`.
 - Implementing type-safe navigation via TypeScript param lists (`RootStackParamList`).
 - Passing props and navigating seamlessly between screens (`Home` and `Login`).
+</details>
+
+<details>
+<summary><b>Advanced React Native & Native Modules</b> (Click to expand)</summary>
+
+- **[`Advanced/App`](./Advanced/App)**: Covers `BackgroundTasks`, `DeepLinking`, `NativeModules`, `notification`, `OfflineFirst`, and `SecurityStorage`.
+- **[`Advanced/MyApp`](./Advanced/MyApp)**: Practice app with structured `data`, `screens`, and TypeScript `types.ts`.
+- **[`NativeModule`](./NativeModule)**: Dedicated React Native CLI project for exploring custom native module integration.
+</details>
+
+<details>
+<summary><b>Revision: TypeScript</b> (Click to expand)</summary>
+
+Core TypeScript concepts in [`Revision/Typescript`](./Revision/Typescript):
+- `basics.ts`, `types-and-interfaces.ts`, `functions.ts`, `arrays-and-loops.ts`, `classes.ts`, and `generics.ts`.
 </details>
 
 ---
